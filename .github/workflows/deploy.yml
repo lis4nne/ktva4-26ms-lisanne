@@ -40,10 +40,9 @@ jobs:
       #   run: |
       #     sleep 2
       #     curl -fsS "http://${{ secrets.SERVER_USER }}.193.40.160.3.sslip.io/api/health"
-
- - name: rsync rakendus
-    run: rsync -avz --delete ./app/ "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:~/app/"
-  - name: Taaskäivita rakendus
-    run: ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" "systemctl --user restart notes"
-  - name: Tervisekontroll
-    run: curl -fsS "http://${{ secrets.SERVER_USER }}.193.40.160.3.sslip.io/api/health"
+      - name: rsync rakendus
+        run: rsync -avz --delete ./app/ "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:~/app/"
+      - name: Taaskäivita rakendus
+        run: ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" "systemctl --user restart notes"
+      - name: Tervisekontroll
+        run: curl -fsS "http://${{ secrets.SERVER_USER }}.193.40.160.3.sslip.io/api/health"
